@@ -95,7 +95,7 @@ export async function updatePosts(req, res) {
 export async function deletePost (req, res) {
     try{
         const post = await Post.findById(req.params.id);
-        if(!Post) return res.status(404).json({message: "Post Not Found"});
+        if(!post) return res.status(404).json({message: "Post Not Found"});
 
         if(post.author.toString() !== req.user.id){
             return res.status(404).json({message: "Not allowed"});

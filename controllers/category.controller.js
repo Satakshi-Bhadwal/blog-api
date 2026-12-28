@@ -10,7 +10,7 @@ export async function createCategory(req, res) {
         }
 
         const existing = await Category.findOne({name});
-        if(existing) res.status(400).json({message: "Category with the name already exists"});
+        if(existing) return res.status(400).json({message: "Category with the name already exists"});
 
         const newCategory = await Category.create({name, description});
         res.status(200).json({newCategory});
